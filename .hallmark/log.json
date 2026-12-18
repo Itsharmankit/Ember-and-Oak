@@ -1,0 +1,26 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "cafe",
+  "theme": "brand",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "photo",
+  "sections": [
+   "hero",
+   "grid",
+   "split",
+   "table",
+   "footer"
+  ],
+  "signature": "dome-lid cups swapped by the arrow, beans behind",
+  "waived": [
+   "42"
+  ],
+  "prompt": "specialty coffee roaster with three Portland cafes: menu, pickup orders, visit",
+  "date": "2026-12-18"
+ }
+]
