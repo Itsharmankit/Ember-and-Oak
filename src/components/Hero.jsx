@@ -18,12 +18,13 @@ export default function Hero() {
   const [i, setI] = useState(0)
   const d = drinks[i]
   const next = () => setI(n => (n + 1) % drinks.length)
+  const [still] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   return (
     <section className="hero" style={{ backgroundColor: `var(--drink-${d.id})` }}>
       {/* Beans float across the whole hero, painted before the cups so they pass behind them. */}
       <div className="beans-layer" aria-hidden="true">
-        <Suspense fallback={null}><CoffeeScene index={i} /></Suspense>
+        <Suspense fallback={null}><CoffeeScene index={i} side={still ? undefined : 'back'} /></Suspense>
       </div>
 
       <div className="container hero-grid">
@@ -66,6 +67,11 @@ export default function Hero() {
           </button>
         </div>
       </div>
+
+      {/* The same bean ring, drawing only the beans orbiting in front of the glass; skipped for reduced motion. */}
+      {!still && <div className="beans-layer front" aria-hidden="true">
+        <Suspense fallback={null}><CoffeeScene index={i} side="front" /></Suspense>
+      </div>}
     </section>
   )
 }

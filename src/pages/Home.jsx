@@ -25,7 +25,7 @@ export default function Home() {
           <motion.div className="picks" variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}>
             {items.map(m => (
               <motion.article key={m.id} variants={item} className="pick">
-                <div className="pick-img"><img src={`/img/${m.img}`} alt={m.name} width="800" height="1000" loading="lazy" /><span className="pick-curtain" aria-hidden="true" /></div>
+                <div className="pick-img"><img src={`/img/${m.img}`} alt={m.name} width="800" height="1000" loading="lazy" /></div>
                 <div className="pick-body">
                   <h3>{m.name}</h3>
                   <p>{m.desc}</p>

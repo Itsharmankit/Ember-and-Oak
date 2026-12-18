@@ -48,6 +48,7 @@ main { min-height: 60svh; }
 /* Hero: Stage. Text on the left, the cup at the centre bleeding wide, the drink card on the right */
 .hero { position: relative; overflow: hidden; color: var(--color-on-night); transition: background-color var(--dur-long) var(--ease-out); }
 .hero > .beans-layer { position: absolute; inset: 0; pointer-events: none; filter: blur(1px) brightness(0.85); } /* behind the cup = slightly out of focus */
+.hero > .beans-layer.front { filter: none; } /* in front of the cup = sharp */
 .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); gap: var(--space-xl); align-items: center; min-height: 100svh; padding-block: calc(72px + var(--space-xl)) var(--space-xl); }
 .hero-copy { position: relative; z-index: var(--z-raised); }
 .hero h1 { color: var(--color-on-night); }
@@ -69,8 +70,6 @@ main { min-height: 60svh; }
 .pick-img { position: relative; overflow: hidden; border-radius: var(--radius-img); aspect-ratio: 4 / 5; }
 .pick-img img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--dur-long) var(--ease-out); }
 .pick:hover .pick-img img, .pick:focus-within .pick-img img { scale: 1.05; }
-/* Scroll reveal: GSAP lifts this paper curtain off the photo; at rest (no script, reduced motion) it is gone. */
-.pick-curtain { position: absolute; inset: 0; background: var(--color-paper); transform: scaleY(0); transform-origin: top; pointer-events: none; }
 .pick { display: flex; flex-direction: column; }
 .pick-body { padding-top: var(--space-md); flex: 1; display: flex; flex-direction: column; }
 .pick-body p { color: var(--color-muted); margin-top: var(--space-xs); min-height: 2lh; }

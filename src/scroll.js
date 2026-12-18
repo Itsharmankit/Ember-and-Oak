@@ -42,13 +42,12 @@ export function ScrollFx({ ready }) {
       gsap.utils.toArray('.hero-info').forEach(el => scrub(el, { y: 0 }, { y: -60 }, '.hero', 'top top'))
       // Story hero: the beans drift slower than the page.
       gsap.utils.toArray('.story-hero img').forEach(el => scrub(el, { yPercent: 0, scale: 1.12 }, { yPercent: 12, scale: 1.12 }, '.story-hero', 'top top'))
-      // Home picks: a paper curtain lifts off each photo while it zooms out, one column after another.
+      // Home picks: each card tips up off its bottom edge like a menu card set on the table, one column after another.
       const picks = gsap.utils.toArray('.pick')
       picks.forEach(card => {
         const col = Math.round((card.offsetLeft - picks[0].offsetLeft) / card.offsetWidth) // 3 columns on desktop, 2 on phones
-        const st = { trigger: card, start: `top ${92 - col * 6}%`, end: `top ${45 - col * 6}%`, scrub: true }
-        gsap.fromTo(card.querySelector('.pick-curtain'), { scaleY: 1 }, { scaleY: 0, ease: 'none', scrollTrigger: st })
-        gsap.fromTo(card.querySelector('.pick-img img'), { scale: 1.35 }, { scale: 1, ease: 'none', scrollTrigger: st })
+        gsap.fromTo(card, { rotateX: -38, y: 70, opacity: 0, transformPerspective: 1000, transformOrigin: '50% 100%' },
+          { rotateX: 0, y: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: card, start: `top ${96 - col * 5}%`, end: `top ${60 - col * 5}%`, scrub: true } })
       })
       // Big room photos: gentle parallax.
       gsap.utils.toArray('.room-img').forEach(el => scrub(el, { y: 60 }, { y: -60 }))
