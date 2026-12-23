@@ -1,8 +1,7 @@
 import express from 'express'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { randomUUID } from 'node:crypto'
-import { menu, locations, priceOrder } from './data.js'
+import { menu, locations, makeOrder } from './data.js'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
 const prod = process.env.NODE_ENV === 'production'
@@ -16,9 +15,9 @@ app.get('/api/locations', (req, res) => res.json(locations))
 const orders = []
 app.post('/api/orders', (req, res) => {
   try {
-    const order = { id: randomUUID().slice(0, 8).toUpperCase(), ...priceOrder(req.body?.items), at: new Date().toISOString() }
+    const order = makeOrder(req.body)
     orders.push(order)
-    res.status(201).json({ ...order, readyIn: 8 + order.lines.length * 2 })
+    res.status(201).json(order)
   } catch (e) {
     res.status(400).json({ error: e.message })
   }
