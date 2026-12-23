@@ -1,6 +1,6 @@
-/* Hallmark · shape: flavour fields (stage hero, colour cards, framed room, cafés table) · genre: playful · theme: custom, picked by the owner from three sketches · redesign: full
- * paper: oklch(99% 0.005 30) · accent: one colour per drink · display: Bagel Fat One · body: Figtree · hero: Stage, the name huge behind the cup · nav: solid bar in the page's colour, wordmark left, links and order right · footer: mast · signature: changing the drink recolours the site
- * axes: white/rounded-heavy/multi · posture: Full palette · contrast: pass · fold: pass · job: order and visit · v2.0.0 */
+/* Hallmark · shape: one colour field over neutral pages (stage hero, photo cards, framed room, cafés table) · genre: playful · theme: custom, picked by the owner from three sketches · redesign: full
+ * paper: #fbf6ee · accent: burnt orange actions, dark roast heads and footer, a warm light per drink in the hero · display: Bagel Fat One · body: Figtree · hero: Stage, the name huge behind the cup · nav: solid dark roast bar, wordmark left, links and order right · footer: mast · signature: changing the drink changes the light behind it
+ * axes: white/rounded-heavy/multi · posture: warm neutrals with two brand colours · contrast: pass · fold: pass · job: order and visit · v2.0.0 */
 /* Hallmark · dropped "1.2M cups poured", "14 partner farms" figures and the "Maya Chen" quote · 46a, invented, not supplied by the owner */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -13,8 +13,8 @@ h1, h2, h3 { line-height: 0.98; }
 .link { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.28em; text-decoration-color: var(--color-rule); transition: text-decoration-color var(--dur-short) var(--ease-out); }
 .link:hover { text-decoration-color: currentColor; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-on-ink); font-weight: 700; font-size: var(--text-md); text-decoration: none; white-space: nowrap; border: 0; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-ink-hover); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border-radius: var(--radius-pill); background: var(--color-action); color: var(--color-cream); font-weight: 700; font-size: var(--text-md); text-decoration: none; white-space: nowrap; border: 0; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-action-hover); }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn.ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-control); }
@@ -25,8 +25,16 @@ h1, h2, h3 { line-height: 0.98; }
 .section { padding-block: var(--section-gap); }
 .section.tight { padding-top: var(--space-2xl); }
 .section.slim { padding-top: var(--space-xl); }
-.field, .page-head, .story-hero, .hero, .nav, .footer { background-color: var(--field); }
-.nav, .hero, .footer { transition: background-color 700ms var(--ease-out); }
+/* Dark areas swap to cream ink; the receipt is paper lying on one of them, so it swaps back */
+.hero, .nav, .page-head, .story-hero, .footer { --color-ink: var(--color-cream); --color-on-ink: var(--color-roast); background-color: var(--color-roast); }
+.receipt { --color-ink: var(--color-espresso); --color-on-ink: var(--color-cream); }
+.hero, .nav, .page-head, .story-hero, .footer, .receipt { --color-muted: color-mix(in oklab, var(--color-ink) 84%, transparent); --color-rule: color-mix(in oklab, var(--color-ink) 24%, transparent); --color-control: var(--color-ink); --color-focus: var(--color-ink); color: var(--color-ink); }
+/* Warm light on the dark ground. It fades out under the head bar so the bar has no edge */
+.hero, .page-head, .story-hero { background-image: linear-gradient(var(--color-roast) var(--nav), transparent calc(var(--nav) * 2.5)), radial-gradient(var(--light, 60% 130% at 82% 60%), var(--glow), color-mix(in oklab, var(--glow) 45%, var(--color-roast)) 45%, var(--color-roast)); }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #6b3a20; } /* registered so the light can fade from one drink to the next */
+.page-head, .story-hero { --glow: var(--color-glow); }
+.hero { --light: 58% 62% at 50% 56%; --glow: var(--field); transition: --glow 700ms var(--ease-out); }
+.soft, .pick { background-color: var(--color-soft); }
 .load-state { display: grid; gap: var(--space-md); justify-items: start; padding-block: var(--space-lg); font-size: var(--text-lead); }
 main:focus, h1:focus { outline: none; }
 .head-split { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-2xl); }
@@ -34,7 +42,7 @@ main:focus, h1:focus { outline: none; }
 .frame { overflow: hidden; border-radius: var(--radius-card); }
 .frame .room-img { width: 100%; height: calc(100% + 120px); margin-top: -60px; object-fit: cover; }
 
-/* Nav: a solid bar in the page's own colour */
+/* Nav: a solid bar, the same colour as the top of the page */
 .nav { position: fixed; inset: 0 0 auto; z-index: var(--z-sticky-nav); display: flex; align-items: center; gap: var(--space-xl); height: var(--nav); padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); }
 .logo { margin-right: auto; font-family: var(--font-display); font-size: 1.875rem; text-decoration: none; white-space: nowrap; }
 .nav nav { display: flex; gap: var(--space-xl); }
@@ -75,7 +83,7 @@ main { min-height: 60svh; }
 .next:active { transform: scale(0.96); }
 .next svg { grid-area: 1 / 1; }
 
-/* Home: six picks, each a block of its drink's colour with the photo set into it */
+/* Home: six picks, each a quiet block with the photo set into it */
 .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
 .pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); min-height: 420px; overflow: hidden; border-radius: var(--radius-card); }
 .pick-img { order: 1; position: relative; overflow: hidden; margin: var(--space-md) var(--space-md) var(--space-md) 0; border-radius: var(--radius-img); }
@@ -114,7 +122,7 @@ main { min-height: 60svh; }
 .head-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: center; }
 .hello { position: relative; justify-self: end; width: min(100%, 340px); }
 .hello img { width: 100%; aspect-ratio: 9 / 11; object-fit: cover; border-radius: var(--radius-card); }
-.hello-bubble { position: absolute; top: var(--space-lg); left: calc(var(--space-2xl) * -1); padding: var(--space-sm) var(--space-lg); background: var(--drink-nitro); font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.1; border-radius: 28px 28px 6px 28px; transform-origin: bottom right; }
+.hello-bubble { position: absolute; top: var(--space-lg); left: calc(var(--space-2xl) * -1); padding: var(--space-sm) var(--space-lg); background: var(--color-accent); color: var(--color-espresso); font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.1; border-radius: 28px 28px 6px 28px; transform-origin: bottom right; }
 .cups-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-md); align-items: center; }
 /* the order page is for working: a short header keeps the order button on the first screen */
 .page-head.slim { padding-block: calc(var(--nav) + var(--space-lg)) var(--space-lg); }
@@ -125,7 +133,7 @@ main { min-height: 60svh; }
 .head-cups img:nth-child(even) { rotate: 5deg; }
 .head-cups img + img { margin-left: calc(var(--cup) * -0.32); } /* the photos have clear space at both sides */
 .slim .head-cups { --cup: 180px; margin-block: calc(var(--space-lg) * -1); }
-.page-head.confirm { min-height: 80svh; display: grid; align-items: center; }
+.page-head.confirm { --light: 65% 55% at 75% 45%; min-height: 80svh; display: grid; align-items: center; }
 .confirm-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
 .receipt { display: grid; gap: var(--space-md); padding: var(--space-xl); background: var(--color-paper); border-radius: var(--radius-card); }
 .receipt h2 { font-size: var(--text-2xl); }
@@ -136,13 +144,13 @@ main { min-height: 60svh; }
 .tabs button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
 .tabs button:active { transform: scale(0.98); }
 .tabs button span:last-child { position: relative; }
-.tabs button.on { color: var(--color-on-ink); box-shadow: none; text-decoration: none; }
-.tab-bg { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--color-ink); }
+.tabs button.on { color: var(--color-cream); box-shadow: none; text-decoration: none; }
+.tab-bg { position: absolute; inset: 0; border-radius: var(--radius-pill); background: var(--color-action); }
 
-/* Menu: rows that fill with their own colour when pointed at */
+/* Menu: rows that fill softly when pointed at */
 .menu-list { list-style: none; margin: 0 calc(var(--space-sm) * -1); padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--gap-columns); }
 .menu-item { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; grid-template-rows: 1fr 1fr; column-gap: var(--space-lg); align-items: center; padding: var(--space-sm); border-radius: var(--radius-card); transition: background-color var(--dur-short) var(--ease-out); }
-.menu-item:hover, .menu-item:focus-within { background-color: var(--field); }
+.menu-item:hover, .menu-item:focus-within { background-color: var(--color-soft); }
 .menu-item img { grid-row: 1 / -1; width: 128px; height: 128px; object-fit: cover; border-radius: var(--radius-img); }
 .menu-text { grid-row: 1 / -1; }
 .menu-item h2 { font-size: var(--text-title); }
@@ -151,10 +159,9 @@ main { min-height: 60svh; }
 .menu-item .btn { align-self: start; justify-self: end; margin-top: var(--space-2xs); }
 
 /* Story */
-/* The orange turns into the next section's aqua behind the photo, through a light tint so the middle never goes grey */
-.story-hero { --photo: min(56svh, 560px); padding-top: calc(var(--nav) + var(--space-2xl)); background-image: linear-gradient(in oklab to top, var(--drink-tonic) 40px, color-mix(in oklab, var(--color-paper) 55%, var(--drink-nitro)) calc(var(--photo) / 2), var(--field) var(--photo)); }
+.story-hero { padding-block: calc(var(--nav) + var(--space-2xl)) var(--space-2xl); }
 .story-hero-copy { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap-columns); align-items: end; }
-.story-hero .frame { height: var(--photo); margin-top: var(--space-2xl); }
+.story-hero .frame { height: min(56svh, 560px); margin-top: var(--space-2xl); }
 .story-hero img { width: 100%; height: 100%; object-fit: cover; }
 .steps { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; }
 .steps li { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: center; border-top: 2px solid var(--color-ink); padding-block: var(--space-lg); }
@@ -175,16 +182,16 @@ main { min-height: 60svh; }
 .loc-body { display: grid; gap: var(--space-2xs); justify-items: start; }
 .loc-body h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: var(--space-xs); }
 .loc-body .link { margin-top: var(--space-sm); }
-.map { position: sticky; top: calc(var(--nav) + var(--space-lg)); aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; background-color: var(--drink-nitro); }
+.map { position: sticky; top: calc(var(--nav) + var(--space-lg)); aspect-ratio: 4 / 5; border-radius: var(--radius-card); overflow: hidden; background-color: var(--color-soft); }
 .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-svg path { fill: none; vector-effect: non-scaling-stroke; }
-.map-river { stroke: var(--drink-tonic); stroke-width: 56; stroke-linecap: round; }
+.map-river { stroke: var(--color-latte); stroke-width: 56; stroke-linecap: round; }
 .map-street { stroke: var(--color-paper); stroke-width: 7; opacity: 0.7; }
 .map-route { stroke: var(--color-ink); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
 .pin { position: absolute; width: 24px; height: 24px; padding: 0; border: 5px solid var(--color-ink); translate: -50% -50%; border-radius: 50%; background: var(--color-paper); cursor: pointer; transition: scale var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .pin::before { content: ''; position: absolute; inset: -15px; } /* 44px target */
 .pin b { position: absolute; left: 50%; bottom: calc(100% + 12px); translate: -50% 0; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-on-ink); white-space: nowrap; font-size: var(--text-sm); font-weight: 700; }
-.pin.on { scale: 1.2; background: var(--drink-mocha); }
+.pin.on { scale: 1.2; background: var(--color-accent); }
 
 /* Order */
 .order { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; }
@@ -241,7 +248,7 @@ main { min-height: 60svh; }
 @media (max-width: 60rem) {
   :root { --nav: 72px; }
   .nav { gap: var(--space-sm); }
-  .nav nav { position: fixed; inset: var(--nav) 0 auto; flex-direction: column; gap: 0; background: var(--field); padding: var(--space-xs) var(--gutter) var(--space-xl); transform: translateY(-120%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s var(--dur-long); z-index: -1; }
+  .nav nav { position: fixed; inset: var(--nav) 0 auto; flex-direction: column; gap: 0; background: var(--color-roast); padding: var(--space-xs) var(--gutter) var(--space-xl); transform: translateY(-120%); visibility: hidden; transition: transform var(--dur-long) var(--ease-out), visibility 0s var(--dur-long); z-index: -1; }
   .nav nav.open { transform: none; visibility: visible; transition-delay: 0s; }
   .nav nav a { font-family: var(--font-display); font-weight: 400; font-size: 2.75rem; line-height: 1.1; padding-block: var(--space-xs); border: 0; }
   .nav nav a.active { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 0.14em; }

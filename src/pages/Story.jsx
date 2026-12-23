@@ -27,7 +27,7 @@ export default function Story() {
         </div>
       </section>
 
-      <section className="section field" style={{ '--field': 'var(--drink-tonic)' }}>
+      <section className="section">
         <div className="container">
           <h2>Three steps, no shortcuts</h2>
           <Reveal as="ol" className="steps">
@@ -38,7 +38,7 @@ export default function Story() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section room-section">
         <div className="container room flip">
           <div className="frame"><img className="room-img" src="/img/barista.webp" alt="A barista pouring latte art" width="1200" height="1500" loading="lazy" /></div>
           <Reveal className="room-copy">
@@ -48,7 +48,7 @@ export default function Story() {
         </div>
       </section>
 
-      <section className="section field" style={{ '--field': 'var(--drink-nitro)' }}>
+      <section className="section soft">
         <div className="container">
           <h2>One café became three</h2>
           <div className="chapters-line" aria-hidden="true" />

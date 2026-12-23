@@ -8,15 +8,17 @@
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap: 128px;
   --nav: 80px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* One ink on everything. It reads on white and on every flavour below. */
-  --color-paper: oklch(99% 0.005 30); --color-ink: oklch(23% 0.06 28); --color-ink-hover: oklch(34% 0.085 26); --color-on-ink: oklch(99% 0.005 30);
-  --color-muted: color-mix(in oklab, var(--color-ink) 82%, transparent); --color-rule: color-mix(in oklab, var(--color-ink) 22%, transparent);
-  --color-control: var(--color-ink); --color-focus: var(--color-ink); --color-accent: var(--drink-mocha); --color-error: oklch(46% 0.19 27);
-  /* A colour per drink. Each owns whole areas: the hero, its card, its menu row, a page. */
-  --drink-mocha: oklch(77% 0.135 3); --drink-tonic: oklch(79% 0.105 188); --drink-nitro: oklch(85% 0.165 83); --drink-oat-latte: oklch(78% 0.11 295); --drink-flat-white: oklch(76% 0.145 45); --drink-bake-box: oklch(82% 0.15 135);
-  --drink-latte: var(--drink-mocha); --drink-espresso: var(--drink-tonic); --drink-croissant: var(--drink-nitro); --drink-beans: var(--drink-flat-white);
+  /* Dark roast: near-black coffee grounds with cream text, cream pages with espresso text. The dark areas swap ink in styles.css */
+  --color-roast: #1d110c; --color-espresso: #2a1710; --color-cream: #fdf3e4;
+  --color-paper: #fbf6ee; --color-soft: #f3eadd; --color-ink: var(--color-espresso); --color-on-ink: var(--color-cream);
+  --color-muted: color-mix(in oklab, var(--color-ink) 84%, transparent); --color-rule: color-mix(in oklab, var(--color-ink) 24%, transparent);
+  --color-control: var(--color-ink); --color-focus: var(--color-ink); --color-error: oklch(46% 0.19 27);
+  /* One colour for every action; caramel and latte only for small details */
+  --color-action: #a8481c; --color-action-hover: #8c3a14; --color-accent: #e8b56d; --color-latte: #dcc5a6;
+  /* The light behind the cup, one per drink, and the quieter one behind the other page heads */
+  --drink-mocha: #8a4a26; --drink-tonic: #87501f; --drink-nitro: #97591c; --drink-oat-latte: #8f5a30; --color-glow: #6b3a20;
   --font-display: "Bagel Fat One", ui-rounded, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --display-weight: 400; --tracking-display: -0.01em;
   --radius-card: 32px; --radius-img: 20px; --radius-pill: 999px;
-  --shadow-float: 0 12px 32px oklch(23% 0.06 28 / 0.28);
+  --shadow-float: 0 12px 32px rgb(29 17 12 / 0.28);
 }
