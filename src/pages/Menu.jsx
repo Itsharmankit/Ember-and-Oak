@@ -36,7 +36,7 @@ export default function Menu() {
           <ul className="menu-list">
             <AnimatePresence mode="popLayout" initial={false}>
               {list.map(m => (
-                <motion.li key={m.id} layout className="menu-item" style={{ '--field': `var(--drink-${m.id})` }}
+                <motion.li key={m.id} layout className="menu-item"
                   initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease }}>
                   <img src={`/img/${m.img}`} alt="" width="120" height="120" loading="lazy" />
                   <div className="menu-text">

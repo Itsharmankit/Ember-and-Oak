@@ -20,7 +20,7 @@ export default function Home() {
           <LoadState />
           <div className="picks">
             {items.map(m => (
-              <article key={m.id} className="pick" style={{ backgroundColor: `var(--drink-${m.id})` }}>
+              <article key={m.id} className="pick">
                 <div className="pick-img"><img src={`/img/${m.img}`} alt={m.name} width="800" height="1000" loading="lazy" /></div>
                 <div className="pick-body">
                   <h3>{m.name}</h3>
@@ -47,7 +47,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section field" style={{ '--field': 'var(--drink-flat-white)' }}>
+      <section className="section soft">
         <div className="container">
           <div className="head-split">
             <h2>Three cafés in Portland</h2>

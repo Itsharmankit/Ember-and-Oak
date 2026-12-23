@@ -39,9 +39,6 @@ export const LoadState = () => {
 
 const titles = { '/': 'Ember & Oak Coffee', '/menu': 'Menu | Ember & Oak Coffee', '/story': 'Our Story | Ember & Oak Coffee', '/visit': 'Visit | Ember & Oak Coffee', '/order': 'Your order | Ember & Oak Coffee' }
 
-// Each page has one flavour colour; Home takes the colour of the drink in the hero.
-const fields = { '/menu': 'nitro', '/story': 'flat-white', '/visit': 'tonic', '/order': 'oat-latte' }
-
 export default function App() {
   const [menu, setMenu] = useState([])
   const [locs, setLocs] = useState([])
@@ -81,7 +78,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <Shop.Provider value={{ drink, setDrink, menu, locs, load, retry, cart, add, setQty, pickup, setPickup, placed, setPlaced, clear: () => { setCart({}); setPickup(p => ({ ...p, time: '' })) } }}>
-    <div style={{ '--field': `var(--drink-${loc.pathname === '/' ? drinks[drink].id : fields[loc.pathname] || 'mocha'})` }}>
+    <div style={{ '--field': loc.pathname === '/' ? `var(--drink-${drinks[drink].id})` : 'var(--color-soft)' }}>
       <header className="nav" onKeyDown={e => { if (e.key === 'Escape' && open) { setOpen(false); burger.current.focus() } }}>
         <Link to="/" className="logo" aria-label="Ember & Oak, home">Ember &amp; Oak</Link>
         <nav className={open ? 'open' : ''}>
