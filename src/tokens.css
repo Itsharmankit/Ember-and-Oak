@@ -1,8 +1,8 @@
 :root {
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2.125rem; --text-3xl: 3.5rem;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2.125rem;
   --text-display-s: clamp(2.75rem, 5.2vw + 0.5rem, 5rem); --text-display: clamp(3.5rem, 9.5vw + 0.5rem, 9.5rem);
-  --text-section: clamp(2.5rem, 4.6vw + 0.75rem, 5rem); --text-title: clamp(1.375rem, 0.9vw + 0.95rem, 1.75rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-section: clamp(2rem, 2.6vw + 0.9rem, 3.5rem); --text-title: clamp(1.25rem, 0.5vw + 1rem, 1.5rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap: 128px;
@@ -10,15 +10,23 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   /* Dark roast: near-black coffee grounds with cream text, cream pages with espresso text. The dark areas swap ink in styles.css */
   --color-roast: #1d110c; --color-espresso: #2a1710; --color-cream: #fdf3e4;
-  --color-paper: #fbf6ee; --color-soft: #f3eadd; --color-ink: var(--color-espresso); --color-on-ink: var(--color-cream);
+  --color-paper: #fbf6ee; --color-soft: #ecdcc6; --color-ink: var(--color-espresso); --color-on-ink: var(--color-cream);
   --color-muted: color-mix(in oklab, var(--color-ink) 84%, transparent); --color-rule: color-mix(in oklab, var(--color-ink) 24%, transparent);
   --color-control: var(--color-ink); --color-focus: var(--color-ink); --color-error: oklch(46% 0.19 27);
-  /* One colour for every action; caramel and latte only for small details */
-  --color-action: #a8481c; --color-action-hover: #8c3a14; --color-accent: #e8b56d; --color-latte: #dcc5a6;
+  /* One bright ember for every action, with dark words on it; caramel and latte only for small details */
+  --color-action: #ee7629; --color-action-hover: #f58d47; --color-on-action: var(--color-roast); --color-accent: #e8b56d; --color-latte: #dcc5a6;
+  /* One slow blur from dark roast to cream, in two halves that meet at coffee brown: dusk lies in the foot of the dark areas, dawn in the cream section's own padding.
+     Together they ease in and out, so no line shows, and they stay warm instead of turning grey */
+  --dusk: rgb(116 82 56) 0%, rgb(116 82 56 / 0.777) 12.5%, rgb(116 82 56 / 0.578) 25%, rgb(116 82 56 / 0.406) 37.5%, rgb(116 82 56 / 0.264) 50%, rgb(116 82 56 / 0.151) 62.5%, rgb(116 82 56 / 0.068) 75%, rgb(116 82 56 / 0.018) 87.5%, rgb(116 82 56 / 0.000) 100%;
+  --dawn: rgb(116 82 56) 0%, rgb(133 97 69) 8.333%, rgb(147 109 79 / 0.958) 16.67%, rgb(158 118 86 / 0.886) 25%, rgb(167 125 91 / 0.786) 33.33%, rgb(174 130 95 / 0.668) 41.67%, rgb(180 135 98 / 0.539) 50%, rgb(186 139 101 / 0.408) 58.33%, rgb(190 142 103 / 0.283) 66.67%, rgb(194 145 106 / 0.171) 75%, rgb(197 148 108 / 0.082) 83.33%, rgb(199 150 111 / 0.022) 91.67%, rgb(199 150 111 / 0);
+  --dusk-size: clamp(230px, 21vw, 320px); --dawn-size: clamp(300px, 28vw, 420px);
   /* The light behind the cup, one per drink, and the quieter one behind the other page heads */
-  --drink-mocha: #8a4a26; --drink-tonic: #87501f; --drink-nitro: #97591c; --drink-oat-latte: #8f5a30; --color-glow: #6b3a20;
+  --drink-mocha: #7e2f26; --drink-tonic: #a85a18; --drink-nitro: #3b5563; --drink-oat-latte: #94693c; --color-glow: #6b3a20;
   --font-display: "Bagel Fat One", ui-rounded, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --display-weight: 400; --tracking-display: -0.01em;
+  /* Display: the logo, the drink behind the cup and page titles only. Every other heading, name and price is the body face, bold */
+  --display-weight: 400; --tracking-display: -0.01em; --tracking-heading: -0.025em;
   --radius-card: 32px; --radius-img: 20px; --radius-pill: 999px;
+  /* Warms the photos so cool walls and white backdrops sit with the browns */
+  --photo: sepia(0.28) hue-rotate(-5deg) saturate(1.05);
   --shadow-float: 0 12px 32px rgb(29 17 12 / 0.28);
 }
